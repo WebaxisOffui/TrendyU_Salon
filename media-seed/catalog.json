@@ -1,0 +1,110 @@
+[
+  {
+    "id": "bridal-portrait",
+    "category": "Bridal",
+    "alt": "Bride wearing an ivory embroidered blouse and a gold forehead ornament",
+    "width": 933,
+    "height": 1400,
+    "source_id": 64,
+    "caption": "Gold headpiece and ivory embroidery"
+  },
+  {
+    "id": "white-bouquet",
+    "category": "Bridal",
+    "alt": "Bride holding a white bouquet beside a timber doorway",
+    "width": 1200,
+    "height": 1800,
+    "source_id": 50,
+    "caption": "Bouquet and bridal dressing"
+  },
+  {
+    "id": "floral-hair",
+    "category": "Hair styling",
+    "alt": "White floral ornaments arranged around a bridal bun",
+    "width": 1200,
+    "height": 801,
+    "source_id": 13,
+    "caption": "Floral hair detailing"
+  },
+  {
+    "id": "soft-waves",
+    "category": "Hair styling",
+    "alt": "Soft side-swept waves with an off-the-shoulder gown",
+    "width": 1066,
+    "height": 1600,
+    "source_id": 41,
+    "caption": "Soft bridal waves"
+  },
+  {
+    "id": "styling-room",
+    "category": "Salon interior",
+    "alt": "Ivory styling chairs, gold-framed mirrors and the illuminated Trendy U sign",
+    "width": 1200,
+    "height": 675,
+    "source_id": 103,
+    "caption": "The styling room"
+  },
+  {
+    "id": "bridal-preparation",
+    "category": "Bridal",
+    "alt": "Stylist arranging a seated bride\u2019s hair",
+    "width": 1200,
+    "height": 1800,
+    "source_id": 55,
+    "caption": "Bridal hair preparation"
+  },
+  {
+    "id": "bridal-jewellery",
+    "category": "Bridal",
+    "alt": "Bride wearing a jewelled headpiece and a white embroidered blouse",
+    "width": 854,
+    "height": 1280,
+    "source_id": 77,
+    "caption": "Jewelled bridal headpiece"
+  },
+  {
+    "id": "embroidered-sari",
+    "category": "Bridal",
+    "alt": "Bridal sari with floral embroidery against a dark backdrop",
+    "width": 933,
+    "height": 1400,
+    "source_id": 60,
+    "caption": "An embroidered bridal sari"
+  },
+  {
+    "id": "finishing-touches",
+    "category": "Bridal",
+    "alt": "Stylist putting the finishing touches on a bride\u2019s hair",
+    "width": 1200,
+    "height": 801,
+    "source_id": 21,
+    "caption": "Finishing touches"
+  },
+  {
+    "id": "salon-sign",
+    "category": "Salon interior",
+    "alt": "Gold Trendy U Salon wall lettering beside a potted palm",
+    "width": 1200,
+    "height": 2133,
+    "source_id": 113,
+    "caption": "Inside Trendy U"
+  },
+  {
+    "id": "side-swept-curls",
+    "category": "Hair styling",
+    "alt": "Long side-swept curls with a white gown",
+    "width": 1066,
+    "height": 1600,
+    "source_id": 38,
+    "caption": "Side-swept curls"
+  },
+  {
+    "id": "mirror-portrait",
+    "category": "Bridal",
+    "alt": "Bride adjusting her hair in a dressing mirror",
+    "width": 854,
+    "height": 1280,
+    "source_id": 18,
+    "caption": "At the dressing mirror"
+  }
+]
