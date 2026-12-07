@@ -83,6 +83,13 @@ test('local Worker, D1 and R2 journeys',async t=>{
     assert.equal((await post('/owner/api/blocks',{date,start:'08:00',end:'09:00'})).status,200);
     const slots=await (await get('/api/availability?start='+date)).json();assert.ok(!slots[0].slots.includes('08:30'));assert.ok(slots[0].slots.includes('09:00'));
     assert.equal((await post('/api/bookings',{...req,key:crypto.randomUUID(),time:'08:30'})).status,409);
+    const exclusive=await (await post('/api/bookings',{...req,key:crypto.randomUUID(),time:'12:00'})).json();
+    const period={ref:exclusive.reference,date,start:'12:00',end:'13:00',status:'confirmed',revision:0,exclusive_slot:1};
+    assert.equal((await post('/owner/api/bookings',period)).status,200);
+    const overlap={...req,key:crypto.randomUUID(),time:'12:30'};
+    assert.equal((await post('/api/bookings',overlap)).status,409);
+    assert.equal((await post('/owner/api/bookings',{...period,status:'cancelled',revision:1})).status,200);
+    assert.equal((await post('/api/bookings',overlap)).status,200);
     for(let i=0;i<36;i++)await post('/api/bookings',req);
     assert.equal((await post('/api/bookings',req)).status,429);
   });

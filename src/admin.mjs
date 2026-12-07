@@ -48,7 +48,8 @@ async function changeBooking(db,data){
   const row=await first(db,'SELECT * FROM appointments WHERE ref=?',ref);if(!row)reject(404,'Booking not found.');
   let start=row.start_min,end=row.end_min;
   if(status==='confirmed'){start=minute(data.date,data.start);end=minute(data.date,data.end);if(end<=start)reject(400,'End time must follow the start time.');}
-  const r=await db.prepare('UPDATE appointments SET status=?,start_min=?,end_min=?,revision=revision+1 WHERE ref=? AND revision=?').bind(status,start,end,ref,revision).run();
+  const exclusive=int(data.exclusive_slot??row.exclusive_slot,0,1);
+  const r=await db.prepare('UPDATE appointments SET status=?,start_min=?,end_min=?,exclusive_slot=?,revision=revision+1 WHERE ref=? AND revision=?').bind(status,start,end,exclusive,ref,revision).run();
   if(!r.meta.changes)reject(409,'This booking changed. Refresh and try again.');
   return json({saved:true});
 }

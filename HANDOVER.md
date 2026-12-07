@@ -22,3 +22,13 @@ Before each migration, export D1 and copy R2 objects to a restricted backup with
 
 ## Current staging environment
 The review host is https://trendy-u-salon-staging.webaxisoffui.workers.dev. It uses its own staging-only reviewer login at /review-sign-in with a high-entropy password in the ignored local file .local/staging-review-password. Share that password privately with authorized reviewers. The Worker stores its digest as a secret. Review sessions expire in one hour. The production bundle has no reviewer login. Rotate the staging password/digest and revoke staging sessions at handover. Host a fresh managed challenge for each new booking environment. The future custom domain is deferred at the client's request.
+
+## Homepage portfolio and customer reviews
+
+The homepage slideshow displays the first eight published bridal and hair styling photos in gallery order, excluding the hero portrait. Update their captions or order in the owner gallery. Visitors can swipe, use the arrows or open the full gallery.
+
+Google reviews open the salon listing matched to the address and telephone number. The homepage shows a dated Google rating recorded on 7 December 2026. Facebook recommendations open the official page linked by the owner. These links open the platforms directly. When updating the Google rating in src/pages.mjs, verify the number on the same listing and update its visible date.
+
+## Appointment calendar and WhatsApp
+
+After a request is saved, the customer can open the salon WhatsApp chat with the reference, service, quoted price, Sri Lanka date and time, name, telephone and optional notes filled in. The customer taps Send in WhatsApp. The dashboard receives the pending request even if the customer closes WhatsApp. To reserve the entire interval, enter the actual start and end, select “Reserve this entire period for this client” and approve. Other customers cannot request a time within that interval. Changing the interval moves the reservation and cancelling releases it. Leave the checkbox clear for ordinary shared capacity.

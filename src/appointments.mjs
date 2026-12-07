@@ -6,14 +6,15 @@ function future(value){
 export async function availability(db,days,start){
   const firstMin=minute(start,'00:00'),last=firstMin+days*1440;
   if(firstMin<Date.now()/60000-1440||last>Date.now()/60000+398*1440)reject(400,'Choose an upcoming month.');
-  const [biz,blocks,booked]=await Promise.all([getBusiness(db),all(db,'SELECT start_min,end_min FROM blocked_periods WHERE start_min<? AND end_min>?',last,firstMin),all(db,"SELECT start_min,end_min FROM appointments WHERE status='confirmed' AND start_min<? AND end_min>?",last,firstMin)]);
+  const [biz,blocks,booked]=await Promise.all([getBusiness(db),all(db,'SELECT start_min,end_min FROM blocked_periods WHERE start_min<? AND end_min>?',last,firstMin),all(db,"SELECT start_min,end_min,exclusive_slot FROM appointments WHERE status='confirmed' AND start_min<? AND end_min>?",last,firstMin)]);
   const dates=[];
   for(let d=0;d<days;d++){
     const day=firstMin+1440*d,slots=[];let full=0,blocked=0;
     for(let m=biz.opening_minute;m<biz.closing_minute;m+=30){
-      const t=day+m;if(t<=Date.now()/60000)continue;
+      const t=day+m;if(t<=Date.now()/60000||t>Date.now()/60000+366*1440)continue;
       if(blocks.some(b=>b.start_min<=t&&b.end_min>t)){blocked++;continue;}
-      if(booked.filter(b=>b.start_min<=t&&b.end_min>t).length>=biz.capacity){full++;continue;}
+      const active=booked.filter(b=>b.start_min<=t&&b.end_min>t);
+      if(active.some(b=>b.exclusive_slot)||active.length>=biz.capacity){full++;continue;}
       slots.push(localTime(t).slice(11));
     }
     const state=slots.length?'available':full?'full':blocked?'unavailable':'past';
@@ -46,7 +47,7 @@ export async function requestBooking(req,env,data,verify=checkChallenge){
   const previous=()=>first(env.DB,'SELECT * FROM appointments WHERE request_key=?',key);
   const receipt=row=>{
     if(row.service_id!==id||row.preferred_min!==t||row.phone!==phone||row.customer!==name||row.notes!==notes)reject(409,'This submission has changed. Start a new request.');
-    return json({reference:row.ref,service:row.service_name,requested:localTime(t),status:row.status},200);
+    return json({reference:row.ref,service:row.service_name,requested:localTime(t),status:row.status,price:row.price,from_price:row.from_price},200);
   };
   const existing=await previous();if(existing)return receipt(existing);
   future(t);
