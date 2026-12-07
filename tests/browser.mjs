@@ -21,7 +21,7 @@ try{
   await page.waitForFunction(()=>document.querySelector('.work-track').scrollLeft>2);
   await rail.focus();await page.keyboard.press('ArrowLeft');
   await page.waitForFunction(()=>document.querySelector('.work-track').scrollLeft<=2);
-  assert.equal(await page.getByRole('button',{name:'Previous photograph'}).isDisabled(),true);
+  await page.locator('.work-controls button[data-step="-1"]:disabled').waitFor();
   await page.getByRole('link',{name:/Open gallery/}).click();
   await page.getByRole('heading',{name:'The gallery'}).waitFor();
   await page.goto(url+'/book?service=ladies-haircut');
