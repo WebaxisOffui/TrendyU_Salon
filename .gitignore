@@ -1,0 +1,14 @@
+.DS_Store
+*.jpeg
+*.heic
+*.MOV
+*.mp4
+review/
+.env*
+!.env.example
+.dev.vars*
+.local/
+node_modules/
+dist/
+.wrangler/
+!tests/fixtures/*.jpg
